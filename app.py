@@ -5,8 +5,6 @@ import requests
 import streamlit as st
 from dotenv import load_dotenv
 
-from tools.report_pdf import report_to_pdf
-
 load_dotenv()
 
 # --------------------------------------------------
@@ -30,7 +28,7 @@ LANGSMITH_URL = "https://smith.langchain.com/"
 # --------------------------------------------------
 
 st.set_page_config(
-    page_title="Multi-Agent AI Research Assistant",
+    page_title="Multi Agent AI Research Assistant",
     page_icon="🔬",
     layout="wide",
 )
@@ -118,18 +116,18 @@ if submitted:
                 )
 
                 with tab1:
-                    report = result.get(
-                        "report",
-                        "No report was returned.",
+                    st.markdown(
+                        result.get(
+                            "report",
+                            "No report was returned.",
+                        )
                     )
-
-                    st.markdown(report)
 
                     st.download_button(
                         label="Download Report",
-                        data=report_to_pdf(report),
-                        file_name="research_report.pdf",
-                        mime="application/pdf",
+                        data=result.get("report", ""),
+                        file_name="research_report.md",
+                        mime="text/markdown",
                     )
 
                 with tab2:
