@@ -1,4 +1,3 @@
-
 from agents.researcher import research_topic
 
 
@@ -24,3 +23,5 @@ if __name__ == "__main__":
     for source in result["sources"]:
         print(f"- {source['title']}")
         print(f"  {source['url']}")
+
+

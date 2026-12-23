@@ -3,10 +3,22 @@ import os
 
 from dotenv import load_dotenv
 from langchain_groq import ChatGroq
+from groq import RateLimitError
+from tenacity import (retry, wait_exponential, stop_after_attempt, retry_if_exception_type)
 
 from tools.web_search import search_web
 
 load_dotenv()
+
+@retry(
+    retry = retry_if_exception_type(RateLimitError),
+    wait = wait_exponential(multiplier=2, min=2, max=30),
+    stop = stop_after_attempt(5),
+    reraise=True,
+)
+
+def invoke_llm(model,prompt):
+    return model.invoke(prompt)
 
 
 def research_topic(query: str) -> dict:
@@ -45,6 +57,7 @@ You are a research agent.
 Research question: {query}
 
 Use only the supplied search results as evidence.
+Do not call any external tools, functions, or browser actions.
 Summarize the key findings clearly.
 Distinguish supported facts from uncertainty.
 Do not invent facts or citations.
@@ -54,7 +67,7 @@ Search results:
 {sources}
 """
 
-    response = model.invoke(prompt)
+    response = invoke_llm(model,prompt)
 
     return {
         "query": query,

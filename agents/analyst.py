@@ -3,8 +3,20 @@ import os
 
 from dotenv import load_dotenv
 from langchain_groq import ChatGroq
+from groq import RateLimitError
+from tenacity import (retry, wait_exponential, stop_after_attempt, retry_if_exception_type)
 
 load_dotenv()
+
+@retry(
+    retry = retry_if_exception_type(RateLimitError),
+    wait = wait_exponential(multiplier=2, min=2, max=30),
+    stop = stop_after_attempt(5),
+    reraise=True,
+)
+
+def invoke_llm(model,prompt):
+    return model.invoke(prompt)
 
 
 def analyze_research(query: str, findings: str) -> str:
@@ -57,6 +69,6 @@ Rules:
 - If information is insufficient, say so.
 """
 
-    response = model.invoke(prompt)
+    response = invoke_llm(model,prompt)
 
     return response.content
