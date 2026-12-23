@@ -1,8 +1,10 @@
 
+import asyncio
+
 from agents.writer import write_report
 
 
-if __name__ == "__main__":
+async def main():
     query = "Applications of agentic AI in healthcare"
 
     findings = """
@@ -19,9 +21,13 @@ if __name__ == "__main__":
     with human oversight.
     """
 
-    report = write_report(query, findings, analysis)
+    report = await write_report(query, findings, analysis)
 
     print("\n" + "=" * 60)
     print("FINAL RESEARCH REPORT")
     print("=" * 60)
     print(report)
+
+
+if __name__ == "__main__":
+    asyncio.run(main())

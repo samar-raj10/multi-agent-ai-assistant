@@ -33,9 +33,9 @@ def health_check():
 
 
 @app.post("/research", response_model=ResearchResponse)
-def research(request: ResearchRequest):
+async def research(request: ResearchRequest):
     try:
-        result = run_research(request.query)
+        result = await run_research(request.query)
 
         return ResearchResponse(
             query=result["query"],

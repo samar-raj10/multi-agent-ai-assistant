@@ -1,5 +1,6 @@
 
 import os
+import time
 from typing import TypedDict
 
 from dotenv import load_dotenv
@@ -23,27 +24,48 @@ class ResearchState(TypedDict, total=False):
 
 
 def research_node(state: ResearchState) -> dict:
+    start = time.perf_counter()
     result = research_topic(state["query"])
+
+    print(
+        f"[TIMING] Researcher: "
+        f"{time.perf_counter() - start:.2f}s"
+    )
+
     return {
         "findings": result["findings"],
         "sources": result["sources"],
     }
 
 
-def analyst_node(state: ResearchState) -> dict:
-    analysis = analyze_research(
+async def analyst_node(state: ResearchState) -> dict:
+    start = time.perf_counter()
+    analysis = await analyze_research(
         query=state["query"],
         findings=state["findings"],
     )
+
+    print(
+        f"[TIMING] Analyst: "
+        f"{time.perf_counter() - start:.2f}s"
+    )
+
     return {"analysis": analysis}
 
 
-def writer_node(state: ResearchState) -> dict:
-    report = write_report(
+async def writer_node(state: ResearchState) -> dict:
+    start = time.perf_counter()
+    report = await write_report(
         query=state["query"],
         findings=state["findings"],
         analysis=state["analysis"],
     )
+
+    print(
+        f"[TIMING] Writer: "
+        f"{time.perf_counter() - start:.2f}s"
+    )
+    
     return {"report": report}
 
 
@@ -61,8 +83,8 @@ builder.add_edge("writer", END)
 research_graph = builder.compile()
 
 
-def run_research(query: str) -> ResearchState:
+async def run_research(query: str) -> ResearchState:
     if not query.strip():
         raise ValueError("Research query cannot be empty.")
 
-    return research_graph.invoke({"query": query})
+    return await research_graph.ainvoke({"query": query})

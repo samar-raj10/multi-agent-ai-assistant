@@ -15,11 +15,11 @@ load_dotenv()
     reraise=True,
 )
 
-def invoke_llm(model,prompt):
-    return model.invoke(prompt)
+async def invoke_llm(model,prompt):
+    return await model.ainvoke(prompt)
 
 
-def analyze_research(query: str, findings: str) -> str:
+async def analyze_research(query: str, findings: str) -> str:
     """Analyze research findings and identify useful insights."""
 
     if not query.strip():
@@ -69,6 +69,6 @@ Rules:
 - If information is insufficient, say so.
 """
 
-    response = invoke_llm(model,prompt)
+    response = await invoke_llm(model,prompt)
 
     return response.content

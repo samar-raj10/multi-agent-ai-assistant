@@ -1,8 +1,10 @@
 
+import asyncio
+
 from agents.analyst import analyze_research
 
 
-if __name__ == "__main__":
+async def main():
     query = "Applications of agentic AI in healthcare"
 
     findings = """
@@ -17,9 +19,13 @@ if __name__ == "__main__":
     privacy safeguards, and human oversight.
     """
 
-    analysis = analyze_research(query, findings)
+    analysis = await analyze_research(query, findings)
 
     print("\n" + "=" * 60)
     print("ANALYST AGENT OUTPUT")
     print("=" * 60)
     print(analysis)
+
+
+if __name__ == "__main__":
+    asyncio.run(main())

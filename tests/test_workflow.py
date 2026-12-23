@@ -1,11 +1,14 @@
 
+import asyncio
+
 from workflow import run_research
 
 
-if __name__ == "__main__":
+async def main():
+
     query = "How are AI agents being used in software development?"
 
-    result = run_research(query)
+    result = await run_research(query)
 
     print("\n" + "=" * 60)
     print("RESEARCH QUESTION")
@@ -33,3 +36,7 @@ if __name__ == "__main__":
 
     for source in result.get("sources", []):
         print(f"- {source['title']}: {source['url']}")
+
+
+if __name__ == "__main__":
+    asyncio.run(main())

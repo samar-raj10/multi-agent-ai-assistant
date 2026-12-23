@@ -15,11 +15,11 @@ load_dotenv()
     reraise=True,
 )
 
-def invoke_llm(model,prompt):
-    return model.invoke(prompt)
+async def invoke_llm(model,prompt):
+    return await model.ainvoke(prompt)
 
 
-def write_report(
+async def write_report(
     query: str,
     findings: str,
     analysis: str,
@@ -78,6 +78,6 @@ Rules:
 - Include only source URLs present in the research findings.
 """
 
-    response = invoke_llm(model,prompt)
+    response = await invoke_llm(model,prompt)
 
     return response.content
